@@ -2,6 +2,9 @@
 {
   flake.nixosModules.shell =
     { pkgs, ... }:
+    let
+      nixpkgs-stable = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
       programs.zsh.enable = true;
       environment.systemPackages = with pkgs; [
@@ -29,12 +32,13 @@
         starship
         stow
         tealdeer
-        television
         timewarrior
         tmux
-        yazi
         yq-go
         zoxide
-      ];
+      ] ++ (with nixpkgs-stable; [
+          yazi
+          television
+      ]);
     };
 }
