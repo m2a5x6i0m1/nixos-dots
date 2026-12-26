@@ -13,7 +13,7 @@
         btop
         busybox
         curl
-        devenv
+        # devenv
         eza
         fd
         ffmpeg

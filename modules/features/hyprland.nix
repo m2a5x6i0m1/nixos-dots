@@ -19,7 +19,7 @@
         brightnessctl
         cliphist
         swaynotificationcenter
-        waypaper
+        # waypaper
         wev
         wl-clip-persist
         wl-clipboard
